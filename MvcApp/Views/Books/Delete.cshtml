@@ -1,0 +1,16 @@
+@model Book
+@{
+    ViewData["Title"] = "Delete book";
+}
+
+<div class="form-panel">
+    <h1 class="page-title">Remove this title?</h1>
+    <p>This deletes <strong>@Model.Title</strong> by @Model.Author from the catalog. This cannot be undone.</p>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger">Delete</button>
+            <a class="btn btn-outline-secondary" asp-action="Details" asp-route-id="@Model.Id">Cancel</a>
+        </div>
+    </form>
+</div>

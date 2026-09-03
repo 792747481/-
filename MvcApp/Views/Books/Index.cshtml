@@ -1,0 +1,82 @@
+@model IEnumerable<Book>
+@{
+    ViewData["Title"] = "Catalog";
+    var genres = ViewData["Genres"] as IEnumerable<string> ?? Enumerable.Empty<string>();
+    var currentGenre = ViewData["Genre"] as string;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="page-title">Catalog</h1>
+        <p class="text-muted mb-0">@Model.Count() title@(Model.Count() == 1 ? "" : "s")</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">Add book</a>
+</div>
+
+<form method="get" class="filter-bar mb-4">
+    <input class="form-control" type="search" name="search" value="@ViewData["Search"]"
+           placeholder="Title, author, or ISBN" aria-label="Search books" />
+    <select class="form-select" name="genre" aria-label="Filter by genre">
+        <option value="">All genres</option>
+        @foreach (var name in genres)
+        {
+            if (name == currentGenre)
+            {
+                <option value="@name" selected>@name</option>
+            }
+            else
+            {
+                <option value="@name">@name</option>
+            }
+        }
+    </select>
+    <button class="btn btn-outline-secondary" type="submit">Filter</button>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <h2>No books match that search.</h2>
+        <p>Try another title, clear the genre filter, or add a new book.</p>
+        <a class="btn btn-primary" asp-action="Create">Add book</a>
+    </div>
+}
+else
+{
+    <div class="table-responsive catalog-table">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Genre</th>
+                    <th>Year</th>
+                    <th>Copies</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var book in Model)
+                {
+                    <tr>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@book.Id">@book.Title</a>
+                        </td>
+                        <td>@book.Author</td>
+                        <td>@book.Genre</td>
+                        <td>@book.Year</td>
+                        <td>
+                            <span class="badge @(book.IsAvailable ? "text-bg-success" : "text-bg-secondary")">
+                                @book.Copies
+                            </span>
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@book.Id">Edit</a>
+                            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@book.Id">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

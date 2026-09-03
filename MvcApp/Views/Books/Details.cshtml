@@ -1,0 +1,27 @@
+@model Book
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<article class="detail-panel">
+    <p class="eyebrow">@Model.Genre · @Model.Year</p>
+    <h1>@Model.Title</h1>
+    <p class="lead">@Model.Author</p>
+    @if (!string.IsNullOrWhiteSpace(Model.Summary))
+    {
+        <p>@Model.Summary</p>
+    }
+    <dl class="row detail-list">
+        <dt class="col-sm-3">ISBN</dt>
+        <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Isbn) ? "—" : Model.Isbn)</dd>
+        <dt class="col-sm-3">Copies</dt>
+        <dd class="col-sm-9">@Model.Copies</dd>
+        <dt class="col-sm-3">Status</dt>
+        <dd class="col-sm-9">@(Model.IsAvailable ? "Available" : "Checked out")</dd>
+    </dl>
+    <div class="d-flex gap-2">
+        <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+        <a class="btn btn-outline-danger" asp-action="Delete" asp-route-id="@Model.Id">Delete</a>
+        <a class="btn btn-outline-secondary" asp-action="Index">Back to catalog</a>
+    </div>
+</article>
