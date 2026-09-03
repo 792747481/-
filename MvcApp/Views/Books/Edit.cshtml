@@ -1,0 +1,23 @@
+@model Book
+@{
+    ViewData["Title"] = "Edit book";
+}
+
+<h1 class="page-title">Edit book</h1>
+<p class="text-muted">@Model.Title</p>
+
+<div class="form-panel">
+    <form asp-action="Edit" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="Id" />
+        <partial name="_BookForm" />
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Save changes</button>
+            <a class="btn btn-outline-secondary" asp-action="Details" asp-route-id="@Model.Id">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

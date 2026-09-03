@@ -1,0 +1,56 @@
+﻿@model IEnumerable<Book>
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero mb-5">
+    <div class="hero-copy">
+        <p class="eyebrow">ASP.NET Core MVC</p>
+        <h1>Keep a living catalog of the books on your shelf.</h1>
+        <p class="lead">Search, add, edit, and retire titles. Availability is tracked from the copy count, and the catalog is stored in SQLite.</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" asp-controller="Books" asp-action="Index">Browse catalog</a>
+            <a class="btn btn-outline-secondary" asp-controller="Books" asp-action="Create">Add a book</a>
+        </div>
+    </div>
+    <div class="hero-stats">
+        <div class="stat-card">
+            <span class="stat-value">@ViewData["TotalBooks"]</span>
+            <span class="stat-label">Titles</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value">@ViewData["AvailableBooks"]</span>
+            <span class="stat-label">In stock</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value">@ViewData["Genres"]</span>
+            <span class="stat-label">Genres</span>
+        </div>
+    </div>
+</section>
+
+<h2 class="section-title">On the shelf</h2>
+<p class="section-subtitle">Seeded sample titles you can edit or replace.</p>
+
+<div class="row g-4">
+    @foreach (var book in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <article class="book-card h-100">
+                <div class="book-card-meta">
+                    <span class="genre-chip">@book.Genre</span>
+                    <span class="year">@book.Year</span>
+                </div>
+                <h3>@book.Title</h3>
+                <p class="author">@book.Author</p>
+                <p class="summary">@book.Summary</p>
+                <div class="book-card-footer">
+                    <span class="badge @(book.IsAvailable ? "bg-success" : "bg-secondary")">
+                        @(book.IsAvailable ? $"{book.Copies} available" : "Checked out")
+                    </span>
+                    <a asp-controller="Books" asp-action="Details" asp-route-id="@book.Id">Details</a>
+                </div>
+            </article>
+        </div>
+    }
+</div>
