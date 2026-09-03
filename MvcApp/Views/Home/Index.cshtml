@@ -45,7 +45,7 @@
                 <p class="author">@book.Author</p>
                 <p class="summary">@book.Summary</p>
                 <div class="book-card-footer">
-                    <span class="badge @(book.IsAvailable ? "text-bg-success" : "text-bg-secondary")">
+                    <span class="badge @(book.IsAvailable ? "bg-success" : "bg-secondary")">
                         @(book.IsAvailable ? $"{book.Copies} available" : "Checked out")
                     </span>
                     <a asp-controller="Books" asp-action="Details" asp-route-id="@book.Id">Details</a>
